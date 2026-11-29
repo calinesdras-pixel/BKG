@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BKG — L’artisanat au caractère naturel</title>
+<meta name="description" content="BKG : Âme africaine, douceur brute. Une création artisanale au miel brut, inspirée de nos racines et sublimée par l'élégance.">
+<meta name="color-scheme" content="dark">
+<script>document.documentElement.className="js"</script>
+<link rel="shortcut icon" href="assets/bkg-logo.png" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="mono" href="#top" aria-label="BKG, retour en haut">
+      <img class="logo" src="assets/bkg-logo.png" alt="" width="49" height="40">
+    </a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="#univers">Univers</a></li>
+        <li><a href="#creations">Créations</a></li>
+        <li><a href="#histoire">Histoire</a></li>
+        <li><a href="#commander">Commander</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-s" href="#commander">
+      <i data-lucide="shopping-bag" aria-hidden="true"></i>
+      Panier<span class="count" id="hcount" aria-label="0 bouteille">0</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <span class="eyebrow">BKG · Est. 2026</span>
+
+        <h1>La richesse de nos origines, <em>sublimée</em> par l’élégance.</h1>
+
+        <p class="lead">
+          BKG, rosé d’exception au miel brut : une création artisanale locale,
+          préparée avec soin, du fruit à la bouteille.
+        </p>
+
+        <p class="slogan">
+          Âme africaine, douceur brute — BKG au cœur de nos racines.
+        </p>
+
+        <div class="cta">
+          <a class="btn btn-p" href="#commander">Commander</a>
+          <a class="btn btn-s" href="#creations">Découvrir les créations</a>
+        </div>
+      </div>
+
+      <div class="frame">
+        <video id="hv" src="assets/hero-loop.mp4"
+          poster="assets/hero-poster.jpg" muted loop playsinline
+          preload="metadata"
+          aria-label="Film de présentation : la bouteille BKG entourée de miel, d’hibiscus et d’un masque africain">
+        </video>
+        <button class="pp" id="pp" type="button"
+          aria-label="Mettre la vidéo en pause">❚❚</button>
+        <span class="badge">Sweet honey</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <!-- UNIVERS -->
+  <section id="univers">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">L’élégance des origines</span>
+
+        <h2>Trois univers, une seule signature.</h2>
+
+        <p>
+          Le <span class="ul">luxe</span> contemporain du noir mat,
+          la chaleur du <span class="ul">miel</span> et des fruits,
+          <span class="ul">l’héritage africain</span> traité avec justesse.
+        </p>
+
+        <p class="slogan">
+          Âme africaine, douceur brute — BKG au cœur de nos racines.
+        </p>
+      </div>
+
+      <div class="vals">
+        <div class="val">
+          <i data-lucide="hexagon" aria-hidden="true"></i>
+          <h3>Miel brut</h3>
+          <p>Des ingrédients naturels, choisis pour leur caractère.</p>
+        </div>
+
+        <div class="val">
+          <i data-lucide="cherry" aria-hidden="true"></i>
+          <h3>Fruits</h3>
+          <p>Des saveurs franches, travaillées avec précision.</p>
+        </div>
+
+        <div class="val">
+          <i data-lucide="leaf" aria-hidden="true"></i>
+          <h3>Infusions botaniques</h3>
+          <p>Une touche végétale fine, jamais envahissante.</p>
+        </div>
+
+        <div class="val">
+          <i data-lucide="map-pin" aria-hidden="true"></i>
+          <h3>Ancrage local</h3>
+          <p>Une production locale et un savoir-faire assumé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRÉATIONS -->
+  <section id="creations" class="prod">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Deux déclinaisons</span>
+
+        <h2>Une même famille, deux intensités.</h2>
+
+        <p>
+          Deux expressions reconnaissables au premier regard :
+          la douceur lumineuse ou le caractère concentré.
+        </p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card claire">
+          <img class="shot" src="assets/bkg-claire.jpg"
+            alt="BKG Édition 01, version claire : la bouteille noire à étiquette cuivrée sur marbre, avec pot de miel et fleurs de jasmin"
+            width="900" height="900" loading="lazy" decoding="async">
+
+          <span class="tag">Version 01</span>
+          <h3>BKG Claire</h3>
+
+          <p>
+            Une présentation lumineuse, dominée par le rose cuivré.
+            Sensation de douceur.
+          </p>
+
+          <p class="price">
+            <b>40&nbsp;000</b>
+            <span class="cur">FCFA</span>
+            <small>/ bouteille</small>
+          </p>
+
+          <ul>
+            <li>Rosé d’exception · Sweet honey</li>
+            <li>Étiquette rose cuivré, motifs légers</li>
+            <li>Verre noir mat</li>
+          </ul>
+
+          <div class="actions">
+            <div class="step" role="group" aria-label="Quantité BKG Claire">
+              <button type="button" data-d="-1" data-k="claire"
+                aria-label="Retirer une bouteille">−</button>
+              <output id="q-claire" aria-live="polite">1</output>
+              <button type="button" data-d="1" data-k="claire"
+                aria-label="Ajouter une bouteille">+</button>
+            </div>
+
+            <button class="btn" type="button" data-add="claire">
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+        <article class="card conc">
+          <img class="shot" src="assets/bkg-concentree.jpg"
+            alt="BKG Édition 02, version concentrée : la bouteille noire à étiquette cuivrée avec rose rouge, rayon de miel et verre de rosé"
+            width="900" height="900" loading="lazy" decoding="async">
+
+          <span class="tag">Version 02</span>
+          <h3>BKG Concentrée</h3>
+
+          <p>
+            Une présentation plus intense : noir dominant,
+            cuivre prononcé, contraste renforcé.
+          </p>
+
+          <p class="price">
+            <b>40&nbsp;000</b>
+            <span class="cur">FCFA</span>
+            <small>/ bouteille</small>
+          </p>
+
+          <ul>
+            <li>Rosé d’exception · Sweet honey</li>
+            <li>Étiquette noire, cuivre affirmé</li>
+            <li>Verre noir mat</li>
+          </ul>
+
+          <div class="actions">
+            <div class="step" role="group" aria-label="Quantité BKG Concentrée">
+              <button type="button" data-d="-1" data-k="conc"
+                aria-label="Retirer une bouteille">−</button>
+              <output id="q-conc" aria-live="polite">1</output>
+              <button type="button" data-d="1" data-k="conc"
+                aria-label="Ajouter une bouteille">+</button>
+            </div>
+
+            <button class="btn btn-s" type="button" data-add="conc">
+              Ajouter au panier
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTOIRE -->
+  <section id="histoire" class="story">
+    <div class="wrap">
+      <img src="assets/bkg-logo.png"
+        alt="Étiquette BKG, rosé d’exception, sweet honey, Est. 2026"
+        width="640" height="515" loading="lazy">
+
+      <div>
+        <span class="eyebrow">Notre histoire</span>
+
+        <h2 style="margin-top:16px">
+          L’artisanat au caractère naturel.
+        </h2>
+
+        <p style="margin-top:20px">
+          BKG est une marque artisanale qui valorise le savoir-faire
+          local et l’art de la présentation.
+        </p>
+
+        <p>
+          Les motifs inspirés des masques africains portent notre
+          héritage, avec sobriété. Chaque bouteille est pensée
+          comme une expérience visuelle et sensorielle.
+        </p>
+
+        <blockquote>
+          La richesse de nos origines mérite une présentation à leur hauteur.
+        </blockquote>
+
+        <p class="slogan">
+          Âme africaine, douceur brute — BKG au cœur de nos racines.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMANDE -->
+  <section id="commander" class="order">
+    <div class="wrap">
+      <span class="eyebrow">Votre panier</span>
+
+      <h2>Réservez vos bouteilles BKG.</h2>
+
+      <p>
+        Choisissez vos versions et quantités.
+        Votre commande est envoyée sur WhatsApp,
+        avec un message prêt à l’emploi.
+      </p>
+
+      <div class="cart" id="cart" aria-live="polite"></div>
+
+      <a class="btn btn-p" id="send" href="#commander"
+        target="_blank" rel="noopener" aria-disabled="true">
+        Commander sur WhatsApp
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<hr class="rule">
+
+<footer>
+  <div class="wrap">
+    <b>BKG</b>
+    <span>Rosé d’exception · Sweet honey · Est. 2026</span>
+
+    <span class="slogan">
+      Âme africaine, douceur brute — BKG au cœur de nos racines.
+    </span>
+
+    <span>L’artisanat au caractère naturel.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tsparticles-slim/2.12.0/tsparticles.slim.bundle.min.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
