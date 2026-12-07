@@ -1,13 +1,13 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var NAMES={claire:"BKG Claire",conc:"BKG Concentrée"},TEL="24174225234",MAX=24,PRICE=40000;
+var NAMES={claire:"BKG Rosé Clair",conc:"BKG Rosé Concentré"},TEL="24174225234",MAX=24,PRICE=40000;
 function plural(n,w){return n+" "+w+(n>1?"s":"")}
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")+"\u00a0FCFA"}
 function message(c){
-  var l=[];["claire","conc"].forEach(function(k){if(c[k]>0)l.push("• "+plural(c[k],"bouteille")+" de "+NAMES[k]+" : "+fmt(c[k]*PRICE))});
+  var l=[];["conc","claire"].forEach(function(k){if(c[k]>0)l.push("• "+plural(c[k],"bouteille")+" de "+NAMES[k]+" (75\u00a0cl) : "+fmt(c[k]*PRICE))});
   var t=c.claire+c.conc;
-  return "Bonjour,\n\nJe souhaite passer commande auprès de BKG — Bikoughou. Voici le détail de ma commande :\n\n"+l.join("\n")+"\n\nTotal : "+plural(t,"bouteille")+", soit "+fmt(t*PRICE)+".\n\nPourriez-vous me confirmer la disponibilité ainsi que les modalités de livraison ou de retrait ?\n\nJe vous remercie par avance pour votre attention et vous souhaite une excellente journée.\n\nCordialement.";
+  return "Bonjour,\n\nJe souhaite passer commande auprès de BKG — Bikoughou. Voici le détail de ma commande :\n\n"+l.join("\n")+"\n\nTotal : "+plural(t,"bouteille")+", soit "+fmt(t*PRICE)+" (prix indicatif).\n\nPourriez-vous me confirmer la disponibilité ainsi que les modalités de livraison ou de retrait ?\n\nJe vous remercie par avance pour votre attention et vous souhaite une excellente journée.\n\nCordialement.";
 }
 if(window.lucide&&lucide.createIcons)lucide.createIcons();
 
@@ -32,7 +32,7 @@ function AddBtn(p){
   return h("button",{className:p.cls+(done?" is-done":""),type:"button",onClick:function(){p.onAdd();setDone(true);setN(n+1)}},
     h("span",{className:"swap",key:done?"d":"i"},h(Icon,{name:done?"Check":"ShoppingBag"}),done?"Ajouté":"Ajouter au panier"));
 }
-var cartEl=$("cart"),hc=$("hcount"),sw=document.createElement("div"),acts=[].slice.call(document.querySelectorAll(".card .actions")),cardEls=[].slice.call(document.querySelectorAll(".card")),KEYS=["claire","conc"];
+var cartEl=$("cart"),hc=$("hcount"),sw=document.createElement("div"),acts=[].slice.call(document.querySelectorAll(".card .actions")),cardEls=[].slice.call(document.querySelectorAll(".card")),KEYS=["conc","claire"];
 $("send").remove();cartEl.after(sw);cartEl.textContent="";hc.textContent="";acts.forEach(function(a){a.textContent=""});
 function App(){
   var s1=useState(function(){var c={claire:0,conc:0};try{var v=JSON.parse(localStorage.getItem("bkg-cart")||"null");if(v&&typeof v.claire==="number"&&typeof v.conc==="number")c={claire:clamp(v.claire|0,0),conc:clamp(v.conc|0,0)}}catch(e){}return c}),cart=s1[0],setCart=s1[1];
@@ -43,14 +43,14 @@ function App(){
   useEffect(function(){hc.setAttribute("aria-label",plural(total,"bouteille"));hc.classList.remove("pop");void hc.offsetWidth;hc.classList.add("pop")},[total]);
   useEffect(function(){if(!toast)return;var t=setTimeout(function(){setToast("")},2200);return function(){clearTimeout(t)}},[toast]);
   function upd(setter,k,d,lo){setter(function(c){var n=Object.assign({},c);n[k]=clamp(c[k]+d,lo);return n})}
-  var lines=["claire","conc"].filter(function(k){return cart[k]>0}).map(function(k){
+  var lines=["conc","claire"].filter(function(k){return cart[k]>0}).map(function(k){
     return h("div",{className:"line",key:k},h("b",null,NAMES[k]+" · "+fmt(cart[k]*PRICE)),h(Stepper,{label:"Quantité "+NAMES[k],v:cart[k],min:0,on:function(d){upd(setCart,k,d,0)}}))});
   var view=total?h(Fr,null,lines,h("div",{className:"total"},h("span",null,"Total"),h("span",null,plural(total,"bouteille")+" · "+fmt(total*PRICE)))):h("div",{className:"empty"},"Votre panier est vide. Ajoutez une version ci-dessus.");
   return h(Fr,null,
     P(view,cartEl,"cart"),
     P(String(total),hc,"count"),
     P(h("a",{className:"btn btn-p",href:total?"https://wa.me/"+TEL+"?text="+encodeURIComponent(message(cart)):"#commander",target:"_blank",rel:"noopener","aria-disabled":total?undefined:"true",onClick:function(e){if(!total)e.preventDefault()}},h(Icon,{name:"MessageCircle"}),h("span",{className:"tick",key:total},total?"Commander · "+fmt(total*PRICE):"Commander sur WhatsApp")),sw,"send"),
-    ["claire","conc"].map(function(k,i){
+    ["conc","claire"].map(function(k,i){
       return P(h(Fr,null,h(Stepper,{label:"Quantité "+NAMES[k],v:pick[k],min:1,on:function(d){upd(setPick,k,d,1)}}),
         h(AddBtn,{cls:k==="claire"?"btn":"btn btn-s",onAdd:function(){upd(setCart,k,pick[k],0);setToast(plural(pick[k],"bouteille")+" de "+NAMES[k]+" ajoutée"+(pick[k]>1?"s":"")+" au panier")}})),acts[i],k)}),
     KEYS.map(function(k,i){return P(cart[k]>0?h("a",{className:"inbag",key:cart[k],href:"#commander","aria-label":plural(cart[k],"bouteille")+" de "+NAMES[k]+" au panier, voir le panier"},h(Icon,{name:"ShoppingBag",size:14}),plural(cart[k],"bouteille")+" au panier"):null,cardEls[i],"bag"+k)}),
@@ -74,7 +74,7 @@ var v=$("hv");if(!reduce&&v){v.play().catch(function(){})}
 var fr=document.querySelector(".frame"),hd=document.querySelector("header"),tick=false;
 if(!reduce&&"IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target;el.classList.add("in");io.unobserve(el);setTimeout(function(){el.classList.remove("rv","in");el.style.transitionDelay=""},1300)}})},{threshold:.15});
-  document.querySelectorAll(".head,.val,.card,.story .wrap>*,.order .wrap>*").forEach(function(el){el.classList.add("rv");el.style.transitionDelay=Math.min([].indexOf.call(el.parentNode.children,el),4)*90+"ms";io.observe(el)});
+  document.querySelectorAll(".head,.val,.card,.recipe,.taste>div,.box,.hz,.promise,.story .wrap>*,.order .wrap>*").forEach(function(el){el.classList.add("rv");el.style.transitionDelay=Math.min([].indexOf.call(el.parentNode.children,el),4)*90+"ms";io.observe(el)});
 }
 /* ---------- Menu : soulignement fluide de la section en cours ---------- */
 var links=[].slice.call(document.querySelectorAll("nav a[href^='#']")),ul=document.querySelector("nav ul"),ind=document.createElement("span"),cur=null,lock=0;
