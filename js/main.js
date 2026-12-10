@@ -1,7 +1,7 @@
 (function(){
 var $=function(i){return document.getElementById(i)};
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-var NAMES={claire:"BKG Rosé Clair",conc:"BKG Rosé Concentré"},TEL="24174225234",MAX=24,PRICE=40000;
+var NAMES={claire:"BKG Rosé Clair",conc:"BKG Rosé Concentré"},TEL="24176386900",MAX=24,PRICE=40000;
 function plural(n,w){return n+" "+w+(n>1?"s":"")}
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")+"\u00a0FCFA"}
 function message(c){
